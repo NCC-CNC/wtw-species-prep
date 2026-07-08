@@ -13,7 +13,7 @@
 # Outputs: 1. Metadata on each species layer (.xlsl)
 #
 #===============================================================================
-
+install.packages("xlsx")
 library(terra)
 library(prioritizr)
 library(tibble)

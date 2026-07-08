@@ -21,6 +21,7 @@
 # something like this:
 # IUCN_REDLIST_KEY = "85222fc6deec8f764209dbae8ccd81d1c565cc16c6"
 
+install.packages("taxize")
 library(taxize)
 library(terra)
 library(stringr)
