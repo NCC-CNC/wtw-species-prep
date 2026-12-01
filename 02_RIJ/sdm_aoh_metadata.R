@@ -46,14 +46,18 @@ species_rij <- readRDS("C:/Data/PRZ/NAT_DATA/NAT_DATA_20260605/themes/species/nc
 ## intersect species with protected areas
 proteced_species <- rbind(species_rij, protected_rij)
 proteced_X_species <- proteced_species [, proteced_species ["Protected",] > 0]
+## AOH values are hectares of habitat per 1 km cell (0-100), so the row sums
+## are in ha: divide by 100 for km2, as the range-size targets expect km2
 proteced_X_species_tbl <- Matrix::rowSums(proteced_X_species, na.rm = TRUE) %>%
   as_tibble(rownames = "File") %>%
-  rename(Protected_Km2 = value )
+  rename(Protected_Km2 = value ) %>%
+  mutate(Protected_Km2 = Protected_Km2 / 100)
 
 ## build data frame
 species_tbl <- Matrix::rowSums(species_rij, na.rm = TRUE) %>%
   as_tibble(rownames = "File") %>%
   rename(Total_Km2 = value) %>%
+  mutate(Total_Km2 = Total_Km2 / 100) %>%
   left_join(proteced_X_species_tbl) %>%
   mutate(File = paste0("T_NAT_NCC_SAR_AOH_", File, ".tif")) %>%
   mutate(Pct_Protected = round(((Protected_Km2 / Total_Km2) * 100), 2)) %>%
